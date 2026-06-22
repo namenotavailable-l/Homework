@@ -1,0 +1,35 @@
+seed: 42
+
+dataset:
+  name: COCO_STUFF
+  root_dir: ./data/coco_stuff
+  train_split: train2017
+  val_split: val2017
+  image_size: 336
+  class_names_file: ./classes/coco_stuff_171.txt
+  # 标准 COCO-Stuff category id → 连续 0..170。
+  # 如果你的 PNG 已经是连续标签，请改为 null。
+  label_map_file: ./classes/coco_stuff_id_map.json
+
+model:
+  name: ViT-B/16
+  num_blocks: 4
+  num_objects: 5
+  prompt_threshold: 0.005  # 论文未公布 alpha；这是可配置复现默认值
+  class_chunk_size: 8      # 只影响显存/速度，不改变数学结果
+  tune_clip_attention: true
+  # 先按照 README 下载。设为 null 可随机初始化 SAM TwoWayAttentionBlock。
+  sam_checkpoint: ./checkpoints/sam_vit_b_01ec64.pth
+
+train:
+  resume: null  # 例如 ./checkpoints/last_model.pth
+  batch_size: 4
+  val_batch_size: 1
+  epochs: 50
+  lr_pretrained: 2.0e-6
+  lr_base: 2.0e-4
+  weight_decay: 0.01
+  grad_clip_norm: 1.0
+  amp: true
+  num_workers: 4
+  save_dir: ./checkpoints

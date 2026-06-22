@@ -1,0 +1,19 @@
+dataset:
+  name: ADE20K  # ADE20K、PASCAL_VOC 或 PASCAL_CONTEXT
+  root_dir: ./data/ADE20K
+  split: validation
+  image_size: 336
+  class_names_file: ./classes/ade20k_150.txt
+
+model:
+  name: ViT-B/16
+  num_blocks: 4
+  num_objects: 5
+  prompt_threshold: 0.005
+  class_chunk_size: 8
+  tune_clip_attention: true
+
+eval:
+  batch_size: 1
+  num_workers: 2
+  checkpoint: ./checkpoints/best_model.pth
